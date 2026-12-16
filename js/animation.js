@@ -150,6 +150,47 @@ async function animateSelectedBall(ball){
 
 
 }
+
+// ======================================
+// MACHINE BALL VISIBILITY
+// ======================================
+
+function hideMachineBalls(){
+
+    const container =
+    document.getElementById(
+        "machineBalls"
+    );
+
+
+    if(container){
+
+        container.style.display =
+        "none";
+
+    }
+
+}
+
+
+
+function showMachineBalls(){
+
+    const container =
+    document.getElementById(
+        "machineBalls"
+    );
+
+
+    if(container){
+
+        container.style.display =
+        "block";
+
+    }
+
+}
+
 // ======================================
 // ANIMATE MACHINE
 // ======================================
