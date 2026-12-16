@@ -265,7 +265,7 @@ if(display){
 
     display.innerHTML =
 
-    "Selecting ball...";
+    "";
 
 }
 
@@ -295,13 +295,17 @@ await delay(1500);
     lotteryBalls[randomIndex];
 
 
-    await animateSelectedBall(
-    selectedBall
+await animateSelectedBall(
+selectedBall
 );
 
 
+// Hold selected ball in suspense
 
-// Reveal selected ball
+await delay(4000);
+
+
+// Reveal selected manager
 
 if(display){
 
@@ -324,7 +328,7 @@ if(display){
 }
 
 
-await delay(3000);
+await delay(2000);
 
 
 // Now eliminate player
