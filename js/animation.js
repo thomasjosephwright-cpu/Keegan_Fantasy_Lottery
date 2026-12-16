@@ -30,8 +30,9 @@ function stopMachineAnimation(){
 }
 
 // ======================================
-// SLOW MACHINE
+// MACHINE SPEED CONTROL
 // ======================================
+
 
 function slowMachine(){
 
@@ -42,6 +43,37 @@ function slowMachine(){
         ball.vx *= 0.4;
 
         ball.vy *= 0.4;
+
+
+    });
+
+
+}
+
+
+
+function resetMachineSpeed(){
+
+
+    lotteryBalls.forEach(ball=>{
+
+
+        if(
+            ball.vx !== 0
+        ){
+
+            ball.vx *= 2.5;
+
+        }
+
+
+        if(
+            ball.vy !== 0
+        ){
+
+            ball.vy *= 2.5;
+
+        }
 
 
     });
