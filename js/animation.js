@@ -43,32 +43,61 @@ async function animateSelectedBall(ball){
     ball.selected = true;
 
 
-    // Stop selected ball moving
+    // Stop movement
 
     ball.vx = 0;
-
     ball.vy = 0;
 
 
 
-    // Move ball to centre
-
-    ball.x = 325;
-
-    ball.y = 150;
+    const startX = ball.x;
+    const startY = ball.y;
 
 
+    const targetX = 325;
+    const targetY = 150;
 
-    renderMachineBalls();
+
+    const steps = 30;
 
 
+    for(
+        let i = 1;
+        i <= steps;
+        i++
+    ){
 
-    await delay(2000);
+        ball.x =
+        startX +
+        (
+            (targetX - startX)
+            *
+            i / steps
+        );
+
+
+        ball.y =
+        startY +
+        (
+            (targetY - startY)
+            *
+            i / steps
+        );
+
+
+        renderMachineBalls();
+
+
+        await delay(30);
+
+
+    }
+
+
+    await delay(1000);
 
 
 }
-
-
 // ======================================
 // ANIMATE MACHINE
 // ======================================
