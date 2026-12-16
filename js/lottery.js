@@ -344,7 +344,7 @@ if(display){
 slowMachine();
 
 
-await delay(1500);
+await delay(2500);
 
 
 
@@ -378,7 +378,7 @@ hideMachineBalls();
 
 // Hold selected ball in suspense
 
-await delay(500);
+await delay(1000);
 
 
 // Reveal selected manager
@@ -420,7 +420,7 @@ processDraw(
 );
 
 
-await delay(2000);
+await delay(3000);
 
 
 showMachineBalls();
@@ -453,14 +453,11 @@ async function startLottery(){
     await showLotteryIntro();
 
 
-    await runCountdown();
-
-
     startMachineAnimation();
 
 
     await delay(
-        2000
+        3000
     );
 
 
