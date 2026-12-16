@@ -307,7 +307,7 @@ hideMachineBalls();
 
 // Hold selected ball in suspense
 
-await delay(3000);
+await delay(500);
 
 
 // Reveal selected manager
@@ -319,7 +319,7 @@ if(display){
     `
     <div>
 
-    Selected:
+    Eliminated:
 
     <br>
 
@@ -720,7 +720,7 @@ async function completeLottery(){
     );
 
 
-    // Remove all non-winning balls
+    // Keep only winner balls
 
     lotteryBalls =
     lotteryBalls.filter(
@@ -733,7 +733,23 @@ async function completeLottery(){
 
 
 
-    // Give the winner balls a moment
+    // Let the winner balls have their moment
+
+    await delay(4000);
+
+
+
+    // Clear machine for ceremony
+
+    lotteryBalls = [];
+
+    renderMachineBalls();
+
+
+
+    await delay(1000);
+
+
 
     if(display){
 
@@ -742,7 +758,7 @@ async function completeLottery(){
         `
         <div>
 
-        Final selection complete
+        FINAL DRAW COMPLETE
 
         </div>
         `;
@@ -761,9 +777,7 @@ async function completeLottery(){
         `
         <div>
 
-        <strong>
-        LOTTERY COMPLETE
-        </strong>
+        THE WINNER IS...
 
         </div>
         `;
@@ -782,13 +796,44 @@ async function completeLottery(){
         `
         <div>
 
-        🏆 WINNER 🏆
+        🏆
 
         <br>
 
-        <strong>
+        <strong
+        style="
+        color:${winner.color};
+        text-shadow:
+        0 0 20px ${winner.color};
+        "
+        >
+
         ${winner.name}
+
         </strong>
+
+        <br>
+
+        🏆
+
+        </div>
+        `;
+
+    }
+
+
+    await delay(4000);
+
+
+
+    if(display){
+
+        display.innerHTML =
+
+        `
+        <div>
+
+        CONGRATULATIONS!
 
         </div>
         `;
