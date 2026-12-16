@@ -201,18 +201,7 @@ const height =
 machine.clientHeight;
 
 
-const radius = 15;
-
-
-
-lotteryBalls.forEach(ball=>{
-
-
-    if(ball.selected){
-
-        return;
-
-    }
+const radius = 14;
 
 
 
