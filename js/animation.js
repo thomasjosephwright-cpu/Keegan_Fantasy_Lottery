@@ -187,38 +187,39 @@ function animateMachine(){
 
 
 
-const machine =
-document.getElementById(
-    "machineBalls"
-);
+    const machine =
+    document.getElementById(
+        "machineBalls"
+    );
 
 
-const width =
-machine.clientWidth;
+    const width =
+    machine.clientWidth;
 
 
-const height =
-machine.clientHeight;
+    const height =
+    machine.clientHeight;
 
 
-const radius = 14;
+    const radius = 15;
 
 
 
-lotteryBalls.forEach(ball=>{
+    lotteryBalls.forEach(ball=>{
 
 
-    if(ball.selected){
+        if(ball.selected){
 
-        return;
+            return;
 
-    }
+        }
 
-     // Move ball
 
-    ball.x += ball.vx;
+        // Move ball
 
-    ball.y += ball.vy;
+        ball.x += ball.vx;
+
+        ball.y += ball.vy;
 
 
 
@@ -282,9 +283,6 @@ lotteryBalls.forEach(ball=>{
 
 
 }
-
-
-
 
 // ======================================
 // DRAW BALLS ON SCREEN
