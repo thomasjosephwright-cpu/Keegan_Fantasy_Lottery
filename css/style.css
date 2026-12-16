@@ -519,3 +519,56 @@ details .panel{
     0 0 30px white;
 
 }
+
+/* ======================================
+   COUNTDOWN DISPLAY
+====================================== */
+
+
+.countdown{
+
+    font-size:6rem;
+
+    font-weight:bold;
+
+    color:#38bdf8;
+
+    display:block;
+
+    animation:
+    countdownPulse
+    1s
+    ease-in-out;
+
+}
+
+
+@keyframes countdownPulse{
+
+    0%{
+
+        transform:scale(.5);
+
+        opacity:0;
+
+    }
+
+
+    50%{
+
+        transform:scale(1.2);
+
+        opacity:1;
+
+    }
+
+
+    100%{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
