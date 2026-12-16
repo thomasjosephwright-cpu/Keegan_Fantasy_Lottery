@@ -235,16 +235,19 @@ async function performDraw(){
 
 
 
-    if(display){
+if(display){
 
-        display.innerHTML =
-        "Selecting ball...";
+    display.innerHTML =
 
-    }
+    "Selecting ball...";
+
+}
 
 
+slowMachine();
 
-    await delay(1500);
+
+await delay(1500);
 
 
 
