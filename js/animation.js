@@ -93,14 +93,20 @@ function animateMachine(){
 
 
 
-    lotteryBalls.forEach(ball=>{
+lotteryBalls.forEach(ball=>{
 
 
-        // Move ball
+    if(ball.selected){
 
-        ball.x += ball.vx;
+        return;
 
-        ball.y += ball.vy;
+    }
+
+     // Move ball
+
+    ball.x += ball.vx;
+
+    ball.y += ball.vy;
 
 
 
