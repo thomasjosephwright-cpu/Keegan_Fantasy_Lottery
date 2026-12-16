@@ -167,6 +167,68 @@ function delay(ms){
 }
 
 // ======================================
+// DRAW COUNTDOWN
+// ======================================
+
+async function runCountdown(){
+
+
+    const display =
+    document.getElementById(
+        "machineDisplay"
+    );
+
+
+    if(!display){
+
+        return;
+
+    }
+
+
+
+    const numbers = [
+        "3",
+        "2",
+        "1"
+    ];
+
+
+
+    for(
+        const number of numbers
+    ){
+
+        display.innerHTML =
+
+        `
+        <span class="countdown">
+        ${number}
+        </span>
+        `;
+
+
+        await delay(1000);
+
+    }
+
+
+
+    display.innerHTML =
+
+    `
+    <span class="countdown">
+    GO
+    </span>
+    `;
+
+
+    await delay(500);
+
+
+}
+
+// ======================================
 // RUN AUTOMATIC LOTTERY
 // ======================================
 
@@ -196,43 +258,7 @@ async function performDraw(){
         "machineDisplay"
     );
 
-
-    // Countdown
-
-    if(display){
-
-        display.innerHTML =
-        "Selecting in 3...";
-
-    }
-
-
-    await delay(1000);
-
-
-
-    if(display){
-
-        display.innerHTML =
-        "Selecting in 2...";
-
-    }
-
-
-    await delay(1000);
-
-
-
-    if(display){
-
-        display.innerHTML =
-        "Selecting in 1...";
-
-    }
-
-
-    await delay(1000);
-
+await runCountdown();
 
 
 if(display){
