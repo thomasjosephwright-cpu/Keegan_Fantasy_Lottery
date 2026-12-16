@@ -139,7 +139,7 @@ function setLotteryState(state){
                 "machineStatus"
             )
             .textContent =
-            "COMPLETE";
+            "";
 
         break;
 
@@ -706,10 +706,6 @@ if(results){
 
 async function completeLottery(){
 
-
-    stopMachineAnimation();
-
-
     const winner =
     remainingManagers[0];
 
@@ -744,6 +740,8 @@ if(display){
 // Let the winner balls have their moment
 
 await delay(2000);
+
+    stopMachineAnimation();
 
 
     // Clear machine for ceremony
