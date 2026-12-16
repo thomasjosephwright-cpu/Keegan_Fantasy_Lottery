@@ -718,6 +718,8 @@ async function completeLottery(){
 
     // Keep only winner balls
 
+// Keep only winner balls
+
 lotteryBalls =
 lotteryBalls.filter(
     ball =>
@@ -725,18 +727,22 @@ lotteryBalls.filter(
 );
 
 
-lotteryBalls.forEach(ball => {
+// Reset final balls for display
 
-    ball.x =
-    325 + (Math.random()*60 - 30);
+lotteryBalls.forEach(ball=>{
 
-    ball.y =
-    150 + (Math.random()*60 - 30);
+    ball.selected = false;
+
+    ball.vx = 0;
+
+    ball.vy = 0;
 
 });
 
+showMachineBalls();
 
 renderMachineBalls();
+
 
 
 // Clear text and show winner balls only
