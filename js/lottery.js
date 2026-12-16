@@ -722,21 +722,28 @@ async function completeLottery(){
 
     // Keep only winner balls
 
-    lotteryBalls =
-    lotteryBalls.filter(
-        ball =>
-        ball.managerId === winner.id
-    );
+lotteryBalls =
+lotteryBalls.filter(
+    ball =>
+    ball.managerId === winner.id
+);
 
 
-    renderMachineBalls();
+renderMachineBalls();
 
 
+// Clear text and show winner balls only
 
-    // Let the winner balls have their moment
+if(display){
 
-    await delay(4000);
+    display.innerHTML = "";
 
+}
+
+
+// Let the winner balls have their moment
+
+await delay(2000);
 
 
     // Clear machine for ceremony
@@ -894,15 +901,11 @@ async function completeLottery(){
 
         <p>
 
-        <strong>
-        Lottery Complete
-        </strong>
+<strong>
+Winner:
+</strong>
 
-        <br>
-
-        Winner:
-
-        ${winner.name}
+${winner.name}
 
         </p>
 
