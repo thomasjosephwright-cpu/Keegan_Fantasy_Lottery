@@ -58,7 +58,7 @@ async function animateSelectedBall(ball){
     const targetY = 150;
 
 
-    const steps = 30;
+    const steps = 60;
 
 
     for(
@@ -88,13 +88,13 @@ async function animateSelectedBall(ball){
         renderMachineBalls();
 
 
-        await delay(30);
+        await delay(50);
 
 
     }
 
 
-    await delay(1000);
+    await delay(2000);
 
 
 }
