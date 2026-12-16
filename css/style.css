@@ -592,12 +592,28 @@ details .panel{
 
     pointer-events:none;
 
-    font-size:5rem;
+    font-size:3rem;
 
     font-weight:bold;
+
+    text-align:center;
+
+    padding:20px;
 
     color:#38bdf8;
 
     z-index:20;
+
+}
+
+/* ======================================
+   WINNER NAME DISPLAY
+====================================== */
+
+.winner-name{
+
+    font-size:4rem;
+
+    font-weight:900;
 
 }
