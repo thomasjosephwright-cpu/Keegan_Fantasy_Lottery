@@ -120,7 +120,7 @@ function setLotteryState(state){
                 "machineStatus"
             )
             .textContent =
-            "RUNNING";
+            "";
 
         break;
 
@@ -301,32 +301,45 @@ await delay(1500);
 
 
 
-    // Reveal
+// Reveal selected ball
 
-    if(display){
+if(display){
 
-        display.innerHTML =
+    display.innerHTML =
 
-        `
-        Selected ball:
-        <strong>
-        ${selectedBall.managerName}
-        </strong>
-        `;
+    `
+    <div>
 
-    }
+    Selected:
+
+    <br>
+
+    <strong>
+    ${selectedBall.managerName}
+    </strong>
+
+    </div>
+    `;
+
+}
 
 
+await delay(3000);
+
+
+// Now eliminate player
 
 processDraw(
     selectedBall
 );
 
 
-resetMachineSpeed();
-
-
 await delay(2000);
+
+
+// Return machine to normal speed
+
+resetMachineSpeed();
 
 
 }
@@ -673,7 +686,8 @@ if(results){
 // ======================================
 
 
-function completeLottery(){
+async function completeLottery(){
+
 
     stopMachineAnimation();
 
@@ -681,6 +695,14 @@ function completeLottery(){
     const winner =
     remainingManagers[0];
 
+
+    const display =
+    document.getElementById(
+        "machineDisplay"
+    );
+
+
+    // Remove all non-winning balls
 
     lotteryBalls =
     lotteryBalls.filter(
@@ -690,6 +712,71 @@ function completeLottery(){
 
 
     renderMachineBalls();
+
+
+
+    // Give the winner balls a moment
+
+    if(display){
+
+        display.innerHTML =
+
+        `
+        <div>
+
+        Final selection complete
+
+        </div>
+        `;
+
+    }
+
+
+    await delay(3000);
+
+
+
+    if(display){
+
+        display.innerHTML =
+
+        `
+        <div>
+
+        <strong>
+        LOTTERY COMPLETE
+        </strong>
+
+        </div>
+        `;
+
+    }
+
+
+    await delay(3000);
+
+
+
+    if(display){
+
+        display.innerHTML =
+
+        `
+        <div>
+
+        🏆 WINNER 🏆
+
+        <br>
+
+        <strong>
+        ${winner.name}
+        </strong>
+
+        </div>
+        `;
+
+    }
+
 
 
     finalOrder =
@@ -703,23 +790,29 @@ function completeLottery(){
 
     renderFinalOrder();
 
-setLotteryState(
-    "complete"
-);
 
 
-document
-.getElementById(
-    "drawBall"
-)
-.disabled = true;
+    setLotteryState(
+        "complete"
+    );
 
 
-document
-.getElementById(
-    "startButton"
-)
-.disabled = false;
+
+    document
+    .getElementById(
+        "drawBall"
+    )
+    .disabled = true;
+
+
+
+    document
+    .getElementById(
+        "startButton"
+    )
+    .disabled = false;
+
+
 
     const result =
     document.getElementById(
@@ -741,6 +834,12 @@ document
         Lottery Complete
         </strong>
 
+        <br>
+
+        Winner:
+
+        ${winner.name}
+
         </p>
 
         `;
@@ -749,7 +848,6 @@ document
 
 
 }
-
 // ======================================
 // DISPLAY FINAL ORDER
 // ======================================
