@@ -7,6 +7,8 @@ let animationRunning = false;
 
 let selectedBall = null;
 
+let machineBallsVisible = true;
+
 function startMachineAnimation(){
 
 
@@ -157,18 +159,7 @@ async function animateSelectedBall(ball){
 
 function hideMachineBalls(){
 
-    const container =
-    document.getElementById(
-        "machineBalls"
-    );
-
-
-    if(container){
-
-        container.style.display =
-        "none";
-
-    }
+    machineBallsVisible = false;
 
 }
 
@@ -176,18 +167,7 @@ function hideMachineBalls(){
 
 function showMachineBalls(){
 
-    const container =
-    document.getElementById(
-        "machineBalls"
-    );
-
-
-    if(container){
-
-        container.style.display =
-        "block";
-
-    }
+    machineBallsVisible = true;
 
 }
 
@@ -317,7 +297,13 @@ function renderMachineBalls(){
 
     }
 
+if(!machineBallsVisible){
 
+    container.innerHTML = "";
+
+    return;
+
+}
 
     container.innerHTML = "";
 
