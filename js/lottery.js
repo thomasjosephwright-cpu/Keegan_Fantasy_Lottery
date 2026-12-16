@@ -167,6 +167,76 @@ function delay(ms){
 }
 
 // ======================================
+// LOTTERY INTRO
+// ======================================
+
+async function showLotteryIntro(){
+
+
+    const display =
+    document.getElementById(
+        "machineDisplay"
+    );
+
+
+    if(!display){
+
+        return;
+
+    }
+
+
+
+    display.innerHTML =
+
+    `
+    <div class="machine-message">
+
+    Welcome to...
+
+    </div>
+    `;
+
+
+    await delay(2000);
+
+
+
+    display.innerHTML =
+
+    `
+    <div class="machine-message">
+
+    Keegan Fantasy Draft Lottery
+
+    </div>
+    `;
+
+
+    await delay(3000);
+
+
+
+    display.innerHTML =
+
+    `
+    <div class="machine-message">
+
+    Let the draw begin...
+
+    </div>
+    `;
+
+
+    await delay(2000);
+
+
+
+    display.innerHTML = "";
+
+}
+
+// ======================================
 // DRAW COUNTDOWN
 // ======================================
 
@@ -378,11 +448,20 @@ async function startLottery(){
         "running"
     );
 
+
+    await showLotteryIntro();
+
+
+    await runCountdown();
+
+
     startMachineAnimation();
+
 
     await delay(
         2000
     );
+
 
     await runAutomaticLottery();
 
