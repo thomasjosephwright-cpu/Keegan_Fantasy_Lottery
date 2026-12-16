@@ -30,6 +30,26 @@ function stopMachineAnimation(){
 }
 
 // ======================================
+// SLOW MACHINE
+// ======================================
+
+function slowMachine(){
+
+
+    lotteryBalls.forEach(ball=>{
+
+
+        ball.vx *= 0.4;
+
+        ball.vy *= 0.4;
+
+
+    });
+
+
+}
+
+// ======================================
 // SELECT BALL ANIMATION
 // ======================================
 
