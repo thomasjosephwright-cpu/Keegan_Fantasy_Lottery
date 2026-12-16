@@ -743,6 +743,11 @@ showMachineBalls();
 
 renderMachineBalls();
 
+console.log(
+    "Final balls:",
+    lotteryBalls
+);
+
 
 
 // Clear text and show winner balls only
