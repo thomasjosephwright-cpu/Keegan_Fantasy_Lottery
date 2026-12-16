@@ -172,6 +172,7 @@ function delay(ms){
 
 async function showLotteryIntro(){
 
+    console.log("Intro started");
 
     const display =
     document.getElementById(
