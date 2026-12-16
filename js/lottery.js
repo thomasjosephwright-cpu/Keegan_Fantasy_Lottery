@@ -725,6 +725,17 @@ lotteryBalls.filter(
 );
 
 
+lotteryBalls.forEach(ball => {
+
+    ball.x =
+    325 + (Math.random()*60 - 30);
+
+    ball.y =
+    150 + (Math.random()*60 - 30);
+
+});
+
+
 renderMachineBalls();
 
 
@@ -803,8 +814,6 @@ await delay(2000);
 
     🏆
 
-    <br>
-
     <strong
     class="winner-name"
     style="
@@ -817,8 +826,6 @@ await delay(2000);
     ${winner.name}
 
     </strong>
-
-    <br>
 
     🏆
 
