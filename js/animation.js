@@ -187,11 +187,32 @@ function animateMachine(){
 
 
 
-    const width = 650;
+const machine =
+document.getElementById(
+    "machineBalls"
+);
 
-    const height = 300;
 
-    const radius = 15;
+const width =
+machine.clientWidth;
+
+
+const height =
+machine.clientHeight;
+
+
+const radius = 15;
+
+
+
+lotteryBalls.forEach(ball=>{
+
+
+    if(ball.selected){
+
+        return;
+
+    }
 
 
 
