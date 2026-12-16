@@ -216,7 +216,63 @@ async function showLotteryIntro(){
 
     await delay(3000);
 
+    display.innerHTML =
 
+    `
+    <div class="machine-message">
+
+    Introducing our managers...
+
+    </div>
+    `;
+
+
+    await delay(2000);
+
+
+
+    for(const manager of [...remainingManagers].sort((a,b)=>b.weight-a.weight)){
+
+
+        display.innerHTML =
+
+        `
+        <div class="machine-message">
+
+
+        <strong
+        style="
+        color:${manager.color};
+        text-shadow:
+        0 0 15px ${manager.color};
+        "
+        >
+        ${manager.name}
+        </strong>
+
+
+        <br><br>
+
+
+        Colour:
+        ${manager.color}
+
+
+        <br>
+
+
+        Entries:
+        ${manager.weight}
+
+
+        </div>
+        `;
+
+
+        await delay(2500);
+
+
+    }
 
     display.innerHTML =
 
