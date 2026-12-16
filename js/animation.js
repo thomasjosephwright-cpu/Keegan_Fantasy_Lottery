@@ -43,7 +43,27 @@ async function animateSelectedBall(ball){
     ball.selected = true;
 
 
-    await delay(1000);
+    // Stop selected ball moving
+
+    ball.vx = 0;
+
+    ball.vy = 0;
+
+
+
+    // Move ball to centre
+
+    ball.x = 325;
+
+    ball.y = 150;
+
+
+
+    renderMachineBalls();
+
+
+
+    await delay(2000);
 
 
 }
