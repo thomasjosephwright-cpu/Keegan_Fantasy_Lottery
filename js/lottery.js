@@ -300,9 +300,14 @@ selectedBall
 );
 
 
+// Remove background balls for reveal
+
+hideMachineBalls();
+
+
 // Hold selected ball in suspense
 
-await delay(4000);
+await delay(3000);
 
 
 // Reveal selected manager
@@ -318,9 +323,15 @@ if(display){
 
     <br>
 
-    <strong>
-    ${selectedBall.managerName}
-    </strong>
+<strong
+style="
+color:${selectedBall.color};
+text-shadow:
+0 0 15px ${selectedBall.color};
+"
+>
+${selectedBall.managerName}
+</strong>
 
     </div>
     `;
@@ -339,6 +350,9 @@ processDraw(
 
 
 await delay(2000);
+
+
+showMachineBalls();
 
 
 // Return machine to normal speed
