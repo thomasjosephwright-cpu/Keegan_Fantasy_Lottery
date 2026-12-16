@@ -292,16 +292,15 @@ await delay(1500);
 
 
 
-    await delay(2000);
+processDraw(
+    selectedBall
+);
 
 
-
-    processDraw(
-        selectedBall
-    );
+resetMachineSpeed();
 
 
-    await delay(2000);
+await delay(2000);
 
 
 }
