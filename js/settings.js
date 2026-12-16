@@ -23,42 +23,48 @@ let managers = [
         id: generateId(),
         name:"Manager 1",
         weight:12,
-        color:"#ef4444"
+        color:"#ef4444",
+        colorName:"Red"
     },
 
     {
         id: generateId(),
         name:"Manager 2",
         weight:8,
-        color:"#3b82f6"
+        color:"#3b82f6",
+        colorName:"Blue"
     },
 
     {
         id: generateId(),
         name:"Manager 3",
         weight:6,
-        color:"#22c55e"
+        color:"#22c55e",
+        colorName:"Green"
     },
 
     {
         id: generateId(),
         name:"Manager 4",
         weight:4,
-        color:"#f59e0b"
+        color:"#f59e0b",
+        colorName:"Orange"
     },
 
     {
         id: generateId(),
         name:"Manager 5",
         weight:2,
-        color:"#a855f7"
+        color:"#a855f7",
+        colorName:"Purple"
     },
 
     {
         id: generateId(),
         name:"Manager 6",
         weight:1,
-        color:"#ec4899"
+        color:"#ec4899",
+        colorName:"Pink"
     }
 
 ];
