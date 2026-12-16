@@ -789,37 +789,38 @@ async function completeLottery(){
 
 
 
-    if(display){
+   if(display){
 
-        display.innerHTML =
+    display.innerHTML =
 
-        `
-        <div>
+    `
+    <div>
 
-        🏆
+    🏆
 
-        <br>
+    <br>
 
-        <strong
-        style="
-        color:${winner.color};
-        text-shadow:
-        0 0 20px ${winner.color};
-        "
-        >
+    <strong
+    class="winner-name"
+    style="
+    color:${winner.color};
+    text-shadow:
+    0 0 20px ${winner.color};
+    "
+    >
 
-        ${winner.name}
+    ${winner.name}
 
-        </strong>
+    </strong>
 
-        <br>
+    <br>
 
-        🏆
+    🏆
 
-        </div>
-        `;
+    </div>
+    `;
 
-    }
+}
 
 
     await delay(4000);
