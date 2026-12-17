@@ -1,5 +1,5 @@
 // ======================================
-// LOTTERY SIMULATOR
+// MACHINE ANALYSIS SIMULATOR
 // ======================================
 
 
@@ -12,12 +12,10 @@ document.getElementById(
 
 if(simulateButton){
 
-
-simulateButton.addEventListener(
-    "click",
-    runSimulation
-);
-
+    simulateButton.addEventListener(
+        "click",
+        runSimulation
+    );
 
 }
 
@@ -40,12 +38,17 @@ function runSimulation(){
     );
 
 
-    const results = {};
+
+    const firstPickResults = {};
 
 
-    managers.forEach(manager=>{
 
-        results[manager.name] = 0;
+    managers.forEach(
+    manager => {
+
+        firstPickResults[
+            manager.name
+        ] = 0;
 
     });
 
@@ -61,9 +64,9 @@ function runSimulation(){
         let pool = [];
 
 
-        // Build weighted ball pool
 
-        managers.forEach(manager=>{
+        managers.forEach(
+        manager => {
 
 
             for(
@@ -85,7 +88,7 @@ function runSimulation(){
 
 
 
-        while(pool.length > 0){
+        while(pool.length){
 
 
             const index =
@@ -97,12 +100,8 @@ function runSimulation(){
             );
 
 
-            const selected =
-            pool[index];
-
-
             eliminationOrder.push(
-                selected
+                pool[index]
             );
 
 
@@ -116,21 +115,25 @@ function runSimulation(){
 
 
 
-// The last eliminated player
-// receives first draft pick
+        const firstPick =
 
-const winner =
-eliminationOrder[
-    eliminationOrder.length - 1
-];
+        eliminationOrder[
+            eliminationOrder.length - 1
+        ];
 
 
-results[winner.name]++;
+
+        firstPickResults[
+            firstPick.name
+        ]++;
+
+
+    }
 
 
 
     displaySimulationResults(
-        results,
+        firstPickResults,
         simulationCount
     );
 
@@ -146,12 +149,12 @@ results[winner.name]++;
 
 
 function displaySimulationResults(
-    results,
-    simulationCount
+results,
+simulationCount
 ){
 
 
-    const output =
+    const container =
     document.getElementById(
         "simulationResults"
     );
@@ -160,72 +163,76 @@ function displaySimulationResults(
     let html = "";
 
 
-Object.keys(results)
 
-.sort(
-    (a,b)=>
-    results[b]-results[a]
-)
+    Object.keys(results)
 
-.forEach((name,index)=>{
+    .sort(
+        (a,b)=>
+        results[b]-results[a]
+    )
 
-
-    const wins =
-    results[name];
+    .forEach(
+    (name,index)=>{
 
 
-    const percentage =
-    (
-        wins /
-        simulationCount *
-        100
-    ).toFixed(1);
+        const manager =
+        managers.find(
+            m =>
+            m.name === name
+        );
 
 
-    const manager =
-    managers.find(
-        m =>
-        m.name === name
-    );
+        const percentage =
+
+        (
+            results[name]
+            /
+            simulationCount
+            *
+            100
+        ).toFixed(1);
 
 
-    html +=
 
-    `
-    <div class="simulation-result">
+        html +=
 
-
-    <strong
-    style="
-    color:${manager.color};
-    text-shadow:
-    0 0 10px ${manager.color};
-    "
-    >
-
-    ${getMedal(index + 1)}
-    ${index + 1}.
-    ${name}
-
-    </strong>
+        `
+        <div class="simulation-result">
 
 
-    <br>
+        <strong
+        style="
+        color:${manager.color};
+        text-shadow:
+        0 0 10px ${manager.color};
+        "
+        >
 
-    ${wins}
-    first picks
-    (${percentage}%)
+        ${getMedal(index+1)}
+        ${index > 2 ? index+1 + "." : ""}
+        ${name}
+
+        </strong>
 
 
-    </div>
+        <br>
 
-    `;
+        ${results[name]}
+        first picks
+        (${percentage}%)
 
 
-});
+        </div>
+
+        `;
 
 
-    output.innerHTML = html;
+    });
+
+
+
+    container.innerHTML =
+    html;
 
 
 }
