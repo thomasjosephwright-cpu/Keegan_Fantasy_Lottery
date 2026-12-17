@@ -61,26 +61,14 @@ function runSimulation(){
     ){
 
 
-        let pool = [];
+        // Create temporary manager pool
 
-
-
-        managers.forEach(
-        manager => {
-
-
-            for(
-                let j = 0;
-                j < manager.weight;
-                j++
-            ){
-
-                pool.push(manager);
-
-            }
-
-
-        });
+        let remaining =
+        managers.map(
+            manager => ({
+                ...manager
+            })
+        );
 
 
 
@@ -88,32 +76,75 @@ function runSimulation(){
 
 
 
-        while(pool.length){
+        while(remaining.length > 0){
 
 
-            const index =
+            const totalWeight =
 
-            Math.floor(
-                Math.random()
-                *
-                pool.length
+            remaining.reduce(
+                (total,manager)=>
+                total + manager.weight,
+                0
             );
+
+
+
+            let random =
+
+            Math.random()
+            *
+            totalWeight;
+
+
+
+            let selectedManager;
+
+
+
+            for(
+                const manager of remaining
+            ){
+
+
+                random -= manager.weight;
+
+
+
+                if(random <= 0){
+
+                    selectedManager =
+                    manager;
+
+                    break;
+
+                }
+
+
+            }
+
 
 
             eliminationOrder.push(
-                pool[index]
+                selectedManager
             );
 
 
-            pool.splice(
-                index,
-                1
+
+            remaining =
+
+            remaining.filter(
+                manager =>
+                manager.name !==
+                selectedManager.name
             );
 
 
         }
 
 
+
+        // Last eliminated manager
+        // gets first pick
 
         const firstPick =
 
