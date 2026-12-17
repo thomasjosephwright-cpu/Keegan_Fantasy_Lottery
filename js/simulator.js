@@ -167,7 +167,7 @@ Object.keys(results)
     results[b]-results[a]
 )
 
-.forEach(name=>{
+.forEach((name,index)=>{
 
 
     const wins =
@@ -182,16 +182,43 @@ Object.keys(results)
     ).toFixed(1);
 
 
+    const manager =
+    managers.find(
+        m =>
+        m.name === name
+    );
+
 
     html +=
 
     `
-    <p>
-    ${name}:
+    <div class="simulation-result">
+
+
+    <strong
+    style="
+    color:${manager.color};
+    text-shadow:
+    0 0 10px ${manager.color};
+    "
+    >
+
+    ${getMedal(index + 1)}
+    ${index + 1}.
+    ${name}
+
+    </strong>
+
+
+    <br>
+
     ${wins}
-    times
+    first picks
     (${percentage}%)
-    </p>
+
+
+    </div>
+
     `;
 
 
