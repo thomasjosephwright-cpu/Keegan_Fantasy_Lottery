@@ -74,11 +74,6 @@ function setLotteryState(state){
         "startButton"
     );
 
-    const drawButton =
-    document.getElementById(
-        "drawBall"
-    );
-
     const managerSection =
     document.getElementById(
         "managerSection"
@@ -92,8 +87,6 @@ function setLotteryState(state){
             startButton.disabled = false;
             startButton.textContent =
             "Start Lottery";
-
-            drawButton.disabled = false;
 
             managerSection.open = false;
 
@@ -110,8 +103,6 @@ function setLotteryState(state){
         case "running":
 
             startButton.disabled = true;
-
-            drawButton.disabled = true;
 
             managerSection.open = false;
 
@@ -131,8 +122,6 @@ function setLotteryState(state){
 
             startButton.textContent =
             "New Lottery";
-
-            drawButton.disabled = false;
 
             document
             .getElementById(
