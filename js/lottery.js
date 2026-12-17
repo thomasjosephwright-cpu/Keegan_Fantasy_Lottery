@@ -250,19 +250,13 @@ async function showLotteryIntro(){
         ${manager.name}
         </strong>
 
+        <br>
 
-        <br><br>
-
-
-        Colour:
-        ${manager.colorName}
-
+        Colour: ${manager.colorName}
 
         <br>
 
-
-        Entries:
-        ${manager.weight}
+        Entries: ${manager.weight}
 
 
         </div>
