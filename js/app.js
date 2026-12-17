@@ -7,6 +7,7 @@ document.addEventListener(
 "DOMContentLoaded",
 ()=>{
 
+
 initialiseLottery();
 
 updateDashboard();
@@ -17,73 +18,41 @@ setLotteryState(
     "idle"
 );
 
+
+
 document
 .getElementById(
-    "drawBall"
-)
-.disabled = true;
-
-    document
-    .getElementById(
-        "inspectButton"
-    )
-    .addEventListener(
-    "click",
-    ()=>{
-
-
-        inspectMachine();
-
-
-    });
-
-
-
-    document
-    .getElementById(
-        "saveManagers"
-    )
-    .addEventListener(
-    "click",
-    ()=>{
-
-
-        saveManagerSettings();
-
-
-    });
-
-
-
-    document
-    .getElementById(
-        "addManager"
-    )
-    .addEventListener(
-    "click",
-    ()=>{
-
-
-        addManager();
-
-
-    });
-
-    document
-.getElementById(
-    "drawBall"
+    "saveManagers"
 )
 .addEventListener(
 "click",
 ()=>{
 
 
-    drawNextBall();
+    saveManagerSettings();
 
 
 });
 
-    document
+
+
+document
+.getElementById(
+    "addManager"
+)
+.addEventListener(
+"click",
+()=>{
+
+
+    addManager();
+
+
+});
+
+
+
+document
 .getElementById(
     "startButton"
 )
@@ -96,6 +65,7 @@ document
 
 
 });
+
 
 });
 
