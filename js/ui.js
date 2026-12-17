@@ -287,12 +287,13 @@ function renderFinalOrder(){
         <div class="draft-position">
 
 
-            <div class="draft-number">
+<div class="draft-number">
 
-            ${getMedal(position)}
-            ${position}
+${getMedal(position)}
 
-            </div>
+${position > 3 ? position + "." : ""}
+
+</div>
 
 
 
