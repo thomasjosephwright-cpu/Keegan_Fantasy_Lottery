@@ -16,7 +16,7 @@ let lotteryBalls = [];
 // ======================================
 
 let lotteryState = "idle";
-
+let drawCycle = 0;
 
 // ======================================
 // INITIALISE LOTTERY
@@ -494,6 +494,8 @@ resetMachineSpeed();
 // ======================================
 
 async function startLottery(){
+
+    drawCycle++;
 
     initialiseLottery();
 
