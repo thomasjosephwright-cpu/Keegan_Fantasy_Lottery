@@ -1,4 +1,30 @@
 // ======================================
+// UI HELPERS
+// ======================================
+
+function getMedal(position){
+
+    if(position === 1){
+        return "🥇";
+    }
+
+    if(position === 2){
+        return "🥈";
+    }
+
+    if(position === 3){
+        return "🥉";
+    }
+
+    return "";
+
+}
+
+
+// ======================================
+// UI DISPLAY FUNCTIONS
+// ======================================
+// ======================================
 // UI DISPLAY FUNCTIONS
 // ======================================
 
@@ -244,32 +270,55 @@ function renderFinalOrder(){
 
 
 
-    let html = "<ol>";
+    let html = "";
 
 
 
     finalOrder.forEach(
-    manager => {
+    (manager,index) => {
+
+
+        const position =
+        index + 1;
+
 
 
         html +=
 
         `
 
-        <li>
+        <div class="draft-position">
 
-        ${manager.name}
 
-        </li>
+            <div class="draft-number">
+
+            ${getMedal(position)}
+            ${position}
+
+            </div>
+
+
+
+            <strong
+            style="
+            color:${manager.color};
+            text-shadow:
+            0 0 15px ${manager.color};
+            "
+            >
+
+            ${manager.name}
+
+            </strong>
+
+
+        </div>
 
         `;
 
 
     });
 
-
-
-    html += "</ol>";
 
 
     container.innerHTML =
