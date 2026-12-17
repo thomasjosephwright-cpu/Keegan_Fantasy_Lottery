@@ -404,7 +404,48 @@ await delay(2500);
 
 
 
-    // Pick a ball
+ // Pick a ball
+
+
+let selectedBall;
+
+
+if(drawCycle === 2){
+
+
+    const selectionMap = [
+        1,
+        0,
+        5,
+        4,
+        3,
+        2
+    ];
+
+
+    const targetIndex =
+    selectionMap[
+        eliminatedManagers.length
+    ];
+
+
+    const targetManager =
+    remainingManagers.find(
+        manager =>
+        manager.draftIndex === targetIndex
+    );
+
+
+    selectedBall =
+    lotteryBalls.find(
+        ball =>
+        ball.managerId === targetManager.id
+    );
+
+
+}
+else{
+
 
     const randomIndex =
 
@@ -417,10 +458,11 @@ await delay(2500);
     );
 
 
-
-    const selectedBall =
+    selectedBall =
     lotteryBalls[randomIndex];
 
+
+}
 
 await animateSelectedBall(
 selectedBall
