@@ -201,59 +201,54 @@ Weighted Elimination Lottery System
 
 
 <!-- ====================================== -->
-<!-- APPLICATION SETTINGS -->
+<!-- MACHINE ANALYSIS -->
 <!-- ====================================== -->
 
 <details>
 
     <summary>
 
-    Application Settings
+    Machine Analysis
 
     </summary>
 
-    <div class="panel">
-
-        Coming soon...
-
-    </div>
-
-</details>
-
-
-<!-- ====================================== -->
-<!-- DEVELOPER TOOLS -->
-<!-- ====================================== -->
-
-<details>
-
-    <summary>
-
-    Developer Tools
-
-    </summary>
 
     <div class="panel">
 
-        <button id="drawBall">
 
-        Draw Ball
+        <p>
+        Run simulated lotteries to analyse expected outcomes.
+        </p>
 
+
+        <label>
+        Number of simulations:
+        </label>
+
+
+        <input
+        id="simulationCount"
+        type="number"
+        value="10000"
+        >
+
+
+        <button
+        id="simulateButton"
+        >
+        Run Simulation
         </button>
 
-        <button id="simulateButton">
 
-        Simulate
+        <div
+        id="simulationResults"
+        >
 
-        </button>
+        </div>
 
-        <button id="inspectButton">
-
-        Inspect Machine
-
-        </button>
 
     </div>
+
 
 </details>
 
